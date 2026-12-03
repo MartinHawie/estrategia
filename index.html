@@ -462,7 +462,7 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
       i.addEventListener('input',calc);
       var c=document.createElement('div');c.className='cell';
       var sw=document.createElement('button');sw.type='button';sw.className='sw';sw.setAttribute('aria-pressed','false');sw.title='Marcar: no se cobra al cliente';sw.setAttribute('aria-label','No cobrar: '+n);
-      var fr=document.createElement('span');fr.className='free';fr.textContent='Sin costo';
+      var fr=document.createElement('span');fr.className='free';fr.textContent='Incluido';
       var o={name:n,group:g[0],el:i,free:false};
       sw.addEventListener('click',function(){o.free=!o.free;sw.setAttribute('aria-pressed',o.free?'true':'false');r.className=o.free?'off':'';calc()});
       c.appendChild(sw);c.appendChild(i);c.appendChild(fr);b.appendChild(c);r.appendChild(a);r.appendChild(b);tb.appendChild(r);
@@ -495,7 +495,7 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
       if(o.group!==lastG){lastG=o.group;y+=4;d.setDrawColor(127,178,232);d.setLineWidth(.3);d.line(m,y,W-m,y);y+=6;d.setTextColor(244,238,232);d.setFontSize(9);d.setCharSpace(1);d.text(o.group.toUpperCase(),m,y);d.setCharSpace(0);y+=4}
       d.setDrawColor(40,52,80);d.setLineWidth(.15);d.line(m,y,W-m,y);y+=6.5;
       d.setTextColor(200,205,215);d.setFontSize(10);d.text(o.name,m,y);
-      if(o.free){d.setTextColor(127,178,232);d.text('Sin costo',W-m,y,{align:'right'})}else{var v=num(o.el.value);if(v)d.text(fmt(v).replace('S/ ',''),W-m,y,{align:'right'})}
+      if(o.free){d.setTextColor(127,178,232);d.text('Incluido',W-m,y,{align:'right'})}else{var v=num(o.el.value);if(v)d.text(fmt(v).replace('S/ ',''),W-m,y,{align:'right'})}
       y+=1.5;
     });
     var t=totals();y+=5;d.setDrawColor(127,178,232);d.setLineWidth(.3);d.line(m,y,W-m,y);y+=7;
