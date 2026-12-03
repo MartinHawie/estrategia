@@ -166,6 +166,15 @@ table.bt{width:100%;border-collapse:collapse}
 .bt tr.grp td{font:400 .8rem 'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);padding-top:26px;border-top:1px solid var(--warm)}
 .bt input{width:160px;background:rgba(160,200,255,.07);border:1px solid rgba(127,178,232,.45);border-radius:8px;color:var(--ink);font:300 1rem 'Inter',sans-serif;text-align:right;padding:9px 12px;outline:none}
 .bt input::placeholder{color:var(--dim)}
+.bt td.r .cell{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.bt .sw{position:relative;width:34px;height:19px;border-radius:99px;border:1px solid rgba(127,178,232,.45);background:rgba(160,200,255,.07);cursor:pointer;padding:0;flex:none;transition:background .2s}
+.bt .sw::after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--dim);transition:transform .2s,background .2s}
+.bt .sw[aria-pressed=true]{background:rgba(127,178,232,.3);border-color:var(--warm)}
+.bt .sw[aria-pressed=true]::after{transform:translateX(15px);background:var(--warm)}
+.bt .free{font:400 .68rem 'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--warm);width:160px;text-align:right;display:none}
+.bt tr.off td:first-child{color:var(--dim);text-decoration:line-through}
+.bt tr.off input{display:none}
+.bt tr.off .free{display:block}
 .bt input:focus{border-color:var(--warm);background:rgba(160,200,255,.12)}
 .bt tfoot td{color:var(--ink);font-size:1.02rem}
 .bt tfoot tr:first-child td{border-top:1px solid var(--warm)}
@@ -450,13 +459,19 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
       var r=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');
       a.textContent=n;b.className='r';
       var i=document.createElement('input');i.type='text';i.inputMode='decimal';i.placeholder='0.00';i.setAttribute('aria-label',n);
-      i.addEventListener('input',calc);b.appendChild(i);r.appendChild(a);r.appendChild(b);tb.appendChild(r);
-      inputs.push({name:n,group:g[0],el:i});
+      i.addEventListener('input',calc);
+      var c=document.createElement('div');c.className='cell';
+      var sw=document.createElement('button');sw.type='button';sw.className='sw';sw.setAttribute('aria-pressed','false');sw.title='Marcar: no se cobra al cliente';sw.setAttribute('aria-label','No cobrar: '+n);
+      var fr=document.createElement('span');fr.className='free';fr.textContent='Sin costo';
+      var o={name:n,group:g[0],el:i,free:false};
+      sw.addEventListener('click',function(){o.free=!o.free;sw.setAttribute('aria-pressed',o.free?'true':'false');r.className=o.free?'off':'';calc()});
+      c.appendChild(sw);c.appendChild(i);c.appendChild(fr);b.appendChild(c);r.appendChild(a);r.appendChild(b);tb.appendChild(r);
+      inputs.push(o);
     });
   });
   function num(v){v=(v||'').replace(/[^0-9.,]/g,'');if(v.indexOf(',')>-1&&v.indexOf('.')>-1)v=v.replace(/,/g,'');else v=v.replace(',','.');var x=parseFloat(v);return isNaN(x)?0:x}
   function fmt(x){return 'S/ '+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
-  function totals(){var s=0;inputs.forEach(function(o){s+=num(o.el.value)});var igv=s*0.18;return{sub:s,igv:igv,tot:s+igv}}
+  function totals(){var s=0;inputs.forEach(function(o){if(!o.free)s+=num(o.el.value)});var igv=s*0.18;return{sub:s,igv:igv,tot:s+igv}}
   function calc(){var t=totals();document.getElementById('sub').textContent=fmt(t.sub);document.getElementById('igv').textContent=fmt(t.igv);document.getElementById('tot').textContent=fmt(t.tot)}
   function open(){modal.hidden=false;document.body.style.overflow='hidden'}
   function close(){modal.hidden=true;document.body.style.overflow=''}
@@ -480,7 +495,7 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
       if(o.group!==lastG){lastG=o.group;y+=4;d.setDrawColor(127,178,232);d.setLineWidth(.3);d.line(m,y,W-m,y);y+=6;d.setTextColor(244,238,232);d.setFontSize(9);d.setCharSpace(1);d.text(o.group.toUpperCase(),m,y);d.setCharSpace(0);y+=4}
       d.setDrawColor(40,52,80);d.setLineWidth(.15);d.line(m,y,W-m,y);y+=6.5;
       d.setTextColor(200,205,215);d.setFontSize(10);d.text(o.name,m,y);
-      var v=num(o.el.value);if(v)d.text(fmt(v).replace('S/ ',''),W-m,y,{align:'right'});
+      if(o.free){d.setTextColor(127,178,232);d.text('Sin costo',W-m,y,{align:'right'})}else{var v=num(o.el.value);if(v)d.text(fmt(v).replace('S/ ',''),W-m,y,{align:'right'})}
       y+=1.5;
     });
     var t=totals();y+=5;d.setDrawColor(127,178,232);d.setLineWidth(.3);d.line(m,y,W-m,y);y+=7;
