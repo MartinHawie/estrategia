@@ -56,6 +56,10 @@ p+p{margin-top:16px}
 .tl .par{border-style:dashed}
 .brand{display:flex;align-items:center;gap:34px;margin-top:48px;padding:26px 38px;border-radius:18px;max-width:760px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .brand img{width:110px;height:auto;display:block;flex:none}
+.brand img{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s;image-rendering:auto}
+.brand:hover img{transform:scale(1.07);filter:drop-shadow(0 0 18px rgba(255,106,0,.45))}
+.brand{transition:border-color .5s,background .5s}
+.brand:hover{border-color:rgba(255,106,0,.35)}
 .brand small{display:block;font-family:'Oswald',sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--dim);font-weight:400}
 .brand .lema{font-family:'Inter',sans-serif;font-size:clamp(1.3rem,3vw,2rem);line-height:1.25;margin:8px 0 6px;color:var(--ink)}
 .brand .lema i{color:#ff6a00}
