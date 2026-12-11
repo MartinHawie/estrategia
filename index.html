@@ -449,7 +449,7 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
 (function(){
   var TC=3.5,IGV=0.18,igvOn=false;
   var D={
-    fecha:'11/12/26',motivo:'Romper el silencio',director:'Martin Hawie',contacto:'Eduardo Gazzo',
+    fecha:'11/12/26',motivo:'Romper el silencio',director:'Martin Hawie',productora:'Rossana Velasco',contacto:'Eduardo Gazzo',
     real:[['Equipo','Cámara, óptica, luces, etc.'],['Talento','Director, Director de Producción, Asistente'],['Formato','HD'],['Días de rodaje','1'],['Postproducción','Off line · On line · Post audio']],
     incluye:['Copia cero','Subtitulado'],
     entregables:['1 Video (partido en 3 episodios)','Formato 16:9, 9x16'],
@@ -476,7 +476,7 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
   var body=document.getElementById('bbody');
   function render(){
     var h='';
-    h+='<div class="bmeta"><div><small>Fecha</small><span>'+D.fecha+'</span></div><div><small>Motivo</small><span>'+esc(D.motivo)+'</span></div><div><small>Director</small><span>'+esc(D.director)+'</span></div><div><small>Contacto</small><span>'+esc(D.contacto)+'</span></div></div>';
+    h+='<div class="bmeta"><div><small>Fecha</small><span>'+D.fecha+'</span></div><div><small>Motivo</small><span>'+esc(D.motivo)+'</span></div><div><small>Director</small><span>'+esc(D.director)+'</span></div><div><small>Productora ejecutiva</small><span>'+esc(D.productora)+'</span></div><div><small>Contacto</small><span>'+esc(D.contacto)+'</span></div></div>';
     h+='<div class="bsec">Realización</div><div class="bkv">';
     D.real.forEach(function(r){h+='<small>'+r[0]+'</small><span>'+esc(r[1])+'</span>'});
     h+='</div>';
@@ -530,9 +530,9 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
     d.setFont('helvetica','normal');d.setFontSize(24);col(INK);d.text('Romper el silencio',m,y);y+=8;
     d.setFontSize(10);col(DIM);d.text('El Origen de la Vida',m,y);y+=9;
     // meta
-    var meta=[['Fecha',D.fecha],['Motivo',D.motivo],['Director',D.director],['Contacto',D.contacto]],cw=(R-m)/4;
-    meta.forEach(function(q,i){var x=m+i*cw;d.setDrawColor(40,52,80);d.setLineWidth(.15);d.line(x,y,x+cw-4,y);label(q[0],x,y+4.5);d.setFontSize(9.5);col(INK);d.text(q[1],x,y+10)});
-    y+=14;
+    var meta=[['Fecha',D.fecha],['Motivo',D.motivo],['Director',D.director],['Productora ejecutiva',D.productora],['Contacto',D.contacto]],cw=(R-m)/3;
+    meta.forEach(function(q,i){var x=m+(i%3)*cw,yy=y+Math.floor(i/3)*14;d.setDrawColor(40,52,80);d.setLineWidth(.15);d.line(x,yy,x+cw-4,yy);label(q[0],x,yy+4.5);d.setFontSize(9.5);col(INK);d.text(q[1],x,yy+10)});
+    y+=28;
     sec('Realización');
     D.real.forEach(function(r){need(8);d.setDrawColor(40,52,80);d.setLineWidth(.15);d.line(m,y,R,y);y+=5.5;label(r[0],m,y);d.setFontSize(9.5);col(SOFT);d.text(r[1],m+46,y);y+=2});
     y+=6;need(24);
