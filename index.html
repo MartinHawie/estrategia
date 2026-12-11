@@ -165,29 +165,43 @@ section{scroll-margin-top:64px}
 .sheet{position:relative;max-width:820px;margin:0 auto;background:#0a1122;border:1px solid var(--line);border-radius:20px;padding:46px}
 .sheet .x{position:absolute;right:18px;top:12px;background:none;border:0;color:var(--soft);font-size:2rem;cursor:pointer;line-height:1}
 .sheet h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:30px}
-table.bt{width:100%;border-collapse:collapse}
-.bt th{font:400 .72rem 'Oswald',sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--warm);text-align:left;padding:0 0 14px}
-.bt th.r,.bt td.r{text-align:right}
-.bt td{padding:14px 0;border-top:1px solid var(--line);color:var(--soft);font-size:.98rem}
-.bt tr.grp td{font:400 .8rem 'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);padding-top:26px;border-top:1px solid var(--warm)}
-.bt input{width:160px;background:rgba(160,200,255,.07);border:1px solid rgba(127,178,232,.45);border-radius:8px;color:var(--ink);font:300 1rem 'Inter',sans-serif;text-align:right;padding:9px 12px;outline:none}
-.bt input::placeholder{color:var(--dim)}
-.bt td.r .cell{display:flex;align-items:center;justify-content:flex-end;gap:12px}
-.bt .sw{position:relative;width:34px;height:19px;border-radius:99px;border:1px solid rgba(127,178,232,.45);background:rgba(160,200,255,.07);cursor:pointer;padding:0;flex:none;transition:background .2s}
-.bt .sw::after{content:'';position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--dim);transition:transform .2s,background .2s}
-.bt .sw[aria-pressed=true]{background:rgba(127,178,232,.3);border-color:var(--warm)}
-.bt .sw[aria-pressed=true]::after{transform:translateX(15px);background:var(--warm)}
-.bt .free{font:400 .68rem 'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--warm);width:160px;text-align:right;display:none}
-.bt tr.off td:first-child{color:var(--dim);text-decoration:line-through}
-.bt tr.off input{display:none}
-.bt tr.off .free{display:block}
-.bt input:focus{border-color:var(--warm);background:rgba(160,200,255,.12)}
-.bt tfoot td{color:var(--ink);font-size:1.02rem}
-.bt tfoot tr:first-child td{border-top:1px solid var(--warm)}
-.bt tr.tot td{font:400 1.3rem 'Oswald',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.bsec{font:400 .74rem 'Oswald',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--warm);margin:34px 0 12px;padding-top:18px;border-top:1px solid var(--warm)}
+.bmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 24px;margin-bottom:6px}
+.bmeta div{border-top:1px solid var(--line);padding-top:8px}
+.bmeta small,.bkv small{display:block;font:400 .66rem 'Oswald',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.bmeta span{color:var(--ink);font-size:.98rem}
+.bkv{display:grid;grid-template-columns:150px 1fr;gap:0 18px}
+.bkv>*{padding:10px 0;border-top:1px solid var(--line)}
+.bkv small{padding-top:13px}
+.bkv span{color:var(--soft);font-size:.98rem}
+.bcols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bcols h4,.bsub{font:400 .66rem 'Oswald',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.bcols p,.bpay p{font-size:.98rem;margin:0 0 4px}
+.bpay p{color:var(--ink)}
+.bterms{list-style:none;padding:0;margin:0}
+.bterms li{color:var(--dim);font-size:.82rem;line-height:1.55;padding:3px 0}
+.bterms li.hl{color:var(--gold)}
+.bscroll{overflow-x:auto}
+table.bt{width:100%;border-collapse:collapse;min-width:560px}
+.bt th{font:400 .66rem 'Oswald',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--warm);text-align:left;padding:0 0 12px}
+.bt th.r,.bt td.r{text-align:right;white-space:nowrap}
+.bt td{padding:11px 0;border-top:1px solid var(--line);color:var(--soft);font-size:.95rem}
+.bt tr.grp td{font:400 .78rem 'Oswald',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);padding-top:22px;border-top:1px solid var(--warm)}
+.bt td.cli{color:var(--warm);font:400 .78rem 'Oswald',sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.bt tfoot td{color:var(--ink);font-size:1rem}
+.bt tfoot tr.first td{border-top:1px solid var(--warm)}
+.bt tr.tot td{font:400 1.25rem 'Oswald',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.btotr{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--warm);color:var(--ink);font:400 .95rem 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.btotr span:last-child{white-space:nowrap}
+.igvrow td{padding:16px 0}
+.igvl{display:flex;align-items:center;gap:14px}
+.sw{position:relative;width:38px;height:21px;border-radius:99px;border:1px solid rgba(127,178,232,.5);background:rgba(160,200,255,.07);cursor:pointer;padding:0;flex:none;transition:background .2s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:var(--dim);transition:transform .2s,background .2s}
+.sw[aria-pressed=true]{background:rgba(127,178,232,.3);border-color:var(--warm)}
+.sw[aria-pressed=true]::after{transform:translateX(17px);background:var(--warm)}
 .actions{display:flex;align-items:center;gap:22px;margin-top:36px;flex-wrap:wrap}
 .note{color:var(--dim);font-size:.85rem}
-@media(max-width:600px){.sheet{padding:30px 22px}.bt input{width:110px}}
+@media(max-width:600px){.sheet{padding:30px 20px}.bcols{grid-template-columns:1fr}.bkv{grid-template-columns:1fr;gap:0}.bkv small{padding-bottom:0}.bkv span{border-top:0;padding-top:2px}}
 </style>
 </head>
 <body>
@@ -385,17 +399,9 @@ table.bt{width:100%;border-collapse:collapse}
 <div class="modal" id="budget" role="dialog" aria-modal="true" aria-label="Presupuesto" hidden>
   <div class="sheet">
     <button class="x" id="closeBudget" aria-label="Cerrar">×</button>
-    <div class="kicker"><b>Presupuesto · Etapa 1</b></div>
+    <div class="kicker"><b>Presupuesto</b></div>
     <h2>Romper <em>el silencio</em></h2>
-    <table class="bt" id="bt">
-      <thead><tr><th>Rubro</th><th class="r">Costo (S/)</th></tr></thead>
-      <tbody></tbody>
-      <tfoot>
-        <tr><td>Subtotal</td><td class="r" id="sub">S/ 0.00</td></tr>
-        <tr><td>IGV (18%)</td><td class="r" id="igv">S/ 0.00</td></tr>
-        <tr class="tot"><td>Total</td><td class="r" id="tot">S/ 0.00</td></tr>
-      </tfoot>
-    </table>
+    <div id="bbody"></div>
     <div class="actions"><button class="btn-main" id="pdf">Descargar PDF</button><span class="note" id="pdfnote"></span></div>
   </div>
 </div>
@@ -441,35 +447,66 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
 
 // presupuesto
 (function(){
-  var RUBROS=[
-    ['Dirección y producción',['Dirección creativa','Producción ejecutiva']],
-    ['Preproducción',['Guiones de los tres episodios','Planificación de la filmación y coordinación de la realización']],
-    ['Producción',['Jornada 1 de rodaje: Doctor Eduardo Gazzo','Jornada 2 de rodaje: clínica y laboratorio','Casos reales']],
-    ['Postproducción',['Edición','Corrección de color','Diseño sonoro y música','Motion graphics y visualizaciones']],
-    ['Difusión',['Lanzamiento de cada episodio y difusión en redes']],
-    ['Logística',['Transporte y gastos de logística']]
-  ];
-  var modal=document.getElementById('budget'),tb=document.querySelector('#bt tbody'),inputs=[];
-  RUBROS.forEach(function(g){
-    var tr=document.createElement('tr');tr.className='grp';var td=document.createElement('td');td.colSpan=2;td.textContent=g[0];tr.appendChild(td);tb.appendChild(tr);
-    g[1].forEach(function(n){
-      var r=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');
-      a.textContent=n;b.className='r';
-      var i=document.createElement('input');i.type='text';i.inputMode='decimal';i.placeholder='0.00';i.setAttribute('aria-label',n);
-      i.addEventListener('input',calc);
-      var c=document.createElement('div');c.className='cell';
-      var sw=document.createElement('button');sw.type='button';sw.className='sw';sw.setAttribute('aria-pressed','false');sw.title='Marcar: no se cobra al cliente';sw.setAttribute('aria-label','No cobrar: '+n);
-      var fr=document.createElement('span');fr.className='free';fr.textContent='Incluido';
-      var o={name:n,group:g[0],el:i,free:false};
-      sw.addEventListener('click',function(){o.free=!o.free;sw.setAttribute('aria-pressed',o.free?'true':'false');r.className=o.free?'off':'';calc()});
-      c.appendChild(sw);c.appendChild(i);c.appendChild(fr);b.appendChild(c);r.appendChild(a);r.appendChild(b);tb.appendChild(r);
-      inputs.push(o);
+  var TC=3.5,IGV=0.18,igvOn=false;
+  var D={
+    fecha:'11/12/26',motivo:'Romper el silencio',director:'Martin Hawie',contacto:'Eduardo Gazzo',
+    real:[['Equipo','Cámara, óptica, luces, etc.'],['Talento','Director, Director de Producción, Asistente'],['Formato','HD'],['Días de rodaje','1'],['Postproducción','Off line · On line · Post audio']],
+    incluye:['Copia cero','Subtitulado'],
+    entregables:['1 Video (partido en 3 episodios)','Formato 16:9, 9x16'],
+    pago:['Facturación 100% con aprobación del presupuesto.','Pago 100% a 30 días de enviada la factura.','Con el presupuesto aprobado, queda aprobada la forma de pago.'],
+    cond:[['Presupuesto válido por 30 días.',0],['Derechos de exhibición por 01 año en digital y activaciones (pantallas led, presentaciones a cliente, etc.) a partir de la fecha de entrega.',1],['IGV',2],['Todos los activos comprados en este comercial no se devolverán pues son cosas adquiridas por la productora a menos que sean adquiridas a nombre del cliente.',0],['En caso el proyecto se cancele antes del rodaje, se cobrará el 40% del monto total.',0],['En caso sea posterior al rodaje, se cobrará el 80% del presupuesto general.',0],['Este presupuesto podrá variar si ocurren cambios de la idea original.',0],['Este presupuesto no contempla días de mal clima.',0],['Sólo para territorio peruano.',0]],
+    realTot:1236,
+    prod:[
+      ['Modelos',[['Eduardo',null,1,1]]],
+      ['Vestuario',[['Su propio vestuario',null,1,1]]],
+      ['Locaciones y permisos',[['Laboratorio',null,1,1],['Espacio entrevista',null,1,1]]],
+      ['Utilería',[['Ambientación',null,1,1],['Producto',null,1,1]]],
+      ['Movilidad Lima',[['Movilidades producción en filmación',70,1,1]]],
+      ['Alimentación',[['Refrigerios',20,3,1]]]
+    ],
+    adminPct:0
+  };
+  function n2(x){return x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function usd(x){return 'US$ '+n2(x)}
+  function sol(x){return 'S/ '+n2(x*TC)}
+  var prodSub=0;D.prod.forEach(function(g){g[1].forEach(function(r){if(r[1]!==null)prodSub+=r[1]*r[2]*r[3]})});
+  var admin=prodSub*D.adminPct/100,prodTot=prodSub+admin,gen=D.realTot+prodTot;
+  function esc(t){return String(t).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function condText(c){return c[1]===2?(igvOn?'Incluye IGV (18%).':'No incluye IGV.'):c[0]}
+  var body=document.getElementById('bbody');
+  function render(){
+    var h='';
+    h+='<div class="bmeta"><div><small>Fecha</small><span>'+D.fecha+'</span></div><div><small>Motivo</small><span>'+esc(D.motivo)+'</span></div><div><small>Director</small><span>'+esc(D.director)+'</span></div><div><small>Contacto</small><span>'+esc(D.contacto)+'</span></div></div>';
+    h+='<div class="bsec">Realización</div><div class="bkv">';
+    D.real.forEach(function(r){h+='<small>'+r[0]+'</small><span>'+esc(r[1])+'</span>'});
+    h+='</div>';
+    var inc=D.incluye.slice(),exc=[];if(igvOn)inc.push('IGV (18%)');else exc.push('IGV');
+    h+='<div class="bcols" style="margin-top:26px"><div><h4>Incluye</h4>'+inc.map(function(x){return'<p>'+esc(x)+'</p>'}).join('')+'</div><div><h4>No incluye</h4>'+(exc.length?exc.map(function(x){return'<p>'+esc(x)+'</p>'}).join(''):'<p>—</p>')+'</div></div>';
+    h+='<div class="bsec">Entregables</div>'+D.entregables.map(function(x){return'<p style="color:var(--ink);margin:0 0 4px">'+esc(x)+'</p>'}).join('');
+    h+='<div class="bsec">Forma de pago</div><div class="bpay">'+D.pago.map(function(x){return'<p>'+esc(x)+'</p>'}).join('')+'</div>';
+    h+='<ul class="bterms" style="margin-top:18px">'+D.cond.map(function(c){return'<li'+(c[1]===1?' class="hl"':'')+'>'+esc(condText(c))+'</li>'}).join('')+'</ul>';
+    h+='<div class="btotr" style="margin-top:30px"><span>Total realización</span><span>'+usd(D.realTot)+' &nbsp;·&nbsp; '+sol(D.realTot)+'</span></div>';
+    h+='<div class="bsec">Producción</div><div class="bscroll"><table class="bt"><thead><tr><th>Concepto</th><th class="r">Tarifa</th><th class="r">Cant.</th><th class="r">Días</th><th class="r">US$</th><th class="r">S/</th></tr></thead><tbody>';
+    D.prod.forEach(function(g){
+      h+='<tr class="grp"><td colspan="6">'+g[0]+'</td></tr>';
+      g[1].forEach(function(r){
+        if(r[1]===null)h+='<tr><td>'+esc(r[0])+'</td><td class="r cli">Cliente</td><td class="r">'+r[2]+'</td><td class="r">'+r[3]+'</td><td class="r cli">Cliente</td><td class="r cli">Cliente</td></tr>';
+        else{var m=r[1]*r[2]*r[3];h+='<tr><td>'+esc(r[0])+'</td><td class="r">'+n2(r[1])+'</td><td class="r">'+r[2]+'</td><td class="r">'+r[3]+'</td><td class="r">'+n2(m)+'</td><td class="r">'+n2(m*TC)+'</td></tr>'}
+      });
     });
-  });
-  function num(v){v=(v||'').replace(/[^0-9.,]/g,'');if(v.indexOf(',')>-1&&v.indexOf('.')>-1)v=v.replace(/,/g,'');else v=v.replace(',','.');var x=parseFloat(v);return isNaN(x)?0:x}
-  function fmt(x){return 'S/ '+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
-  function totals(){var s=0;inputs.forEach(function(o){if(!o.free)s+=num(o.el.value)});var igv=s*0.18;return{sub:s,igv:igv,tot:s+igv}}
-  function calc(){var t=totals();document.getElementById('sub').textContent=fmt(t.sub);document.getElementById('igv').textContent=fmt(t.igv);document.getElementById('tot').textContent=fmt(t.tot)}
+    h+='</tbody><tfoot>';
+    h+='<tr class="first"><td colspan="4">Subtotal producción</td><td class="r">'+n2(prodSub)+'</td><td class="r">'+n2(prodSub*TC)+'</td></tr>';
+    h+='<tr><td colspan="4">Gastos administrativos '+D.adminPct+'%</td><td class="r">'+n2(admin)+'</td><td class="r">'+n2(admin*TC)+'</td></tr>';
+    h+='<tr><td colspan="4">Total producción</td><td class="r">'+n2(prodTot)+'</td><td class="r">'+n2(prodTot*TC)+'</td></tr>';
+    h+='<tr class="'+(igvOn?'':'tot')+'" style="'+(igvOn?'':'')+'"><td colspan="4">'+(igvOn?'Total general':'Total general · sin IGV')+'</td><td class="r">'+usd(gen).replace('US$ ','$')+'</td><td class="r">'+sol(gen)+'</td></tr>';
+    h+='<tr class="igvrow"><td colspan="4"><span class="igvl"><button type="button" class="sw" id="igvsw" aria-pressed="'+igvOn+'" aria-label="Sumar IGV (18%)"></button>IGV (18%)</span></td><td class="r">'+(igvOn?n2(gen*IGV).replace(/^/,'$'):'—')+'</td><td class="r">'+(igvOn?sol(gen*IGV):'—')+'</td></tr>';
+    if(igvOn)h+='<tr class="tot"><td colspan="4">Total con IGV</td><td class="r">$'+n2(gen*(1+IGV))+'</td><td class="r">'+sol(gen*(1+IGV))+'</td></tr>';
+    h+='</tfoot></table></div>';
+    body.innerHTML=h;
+    document.getElementById('igvsw').addEventListener('click',function(){igvOn=!igvOn;render()});
+  }
+  render();
+  var modal=document.getElementById('budget');
   function open(){modal.hidden=false;document.body.style.overflow='hidden'}
   function close(){modal.hidden=true;document.body.style.overflow=''}
   document.getElementById('openBudget').addEventListener('click',open);
@@ -477,42 +514,78 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
   modal.addEventListener('click',function(e){if(e.target===modal)close()});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close()});
   var note=document.getElementById('pdfnote');
+
   function buildPdf(){
     var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
-    var d=new J({unit:'mm',format:'a4'}),W=210,H=297,m=18,y=0;
+    var d=new J({unit:'mm',format:'a4'}),W=210,H=297,m=16,R=W-m,y=0;
     function bg(){d.setFillColor(6,11,23);d.rect(0,0,W,H,'F')}
-    bg();
-    d.setTextColor(127,178,232);d.setFont('helvetica','normal');d.setFontSize(8);d.setCharSpace(1.2);d.text('PRESUPUESTO · ETAPA 1',m,24);d.setCharSpace(0);
-    d.setTextColor(244,238,232);d.setFontSize(24);d.text('El Origen de la Vida',m,36);d.setFontSize(11);d.setTextColor(188,214,245);d.text('Etapa 1: Romper el silencio',m,43);d.setFontSize(24);d.setTextColor(244,238,232);
-    d.setTextColor(150,160,180);d.setFontSize(9);d.text('Zorro Comunicaciones  ·  Comunicación para empresas',m,50);
-    y=62;
-    d.setFontSize(8);d.setTextColor(127,178,232);d.setCharSpace(1.2);d.text('RUBRO',m,y);d.text('COSTO (S/)',W-m,y,{align:'right'});d.setCharSpace(0);y+=4;
-    var lastG='';
-    inputs.forEach(function(o){
-      if(o.group!==lastG){lastG=o.group;y+=4;d.setDrawColor(127,178,232);d.setLineWidth(.3);d.line(m,y,W-m,y);y+=6;d.setTextColor(244,238,232);d.setFontSize(9);d.setCharSpace(1);d.text(o.group.toUpperCase(),m,y);d.setCharSpace(0);y+=4}
-      d.setDrawColor(40,52,80);d.setLineWidth(.15);d.line(m,y,W-m,y);y+=6.5;
-      d.setTextColor(200,205,215);d.setFontSize(10);d.text(o.name,m,y);
-      if(o.free){d.setTextColor(127,178,232);d.text('Incluido',W-m,y,{align:'right'})}else{var v=num(o.el.value);if(v)d.text(fmt(v).replace('S/ ',''),W-m,y,{align:'right'})}
-      y+=1.5;
+    function need(h){if(y+h>H-16){d.addPage();bg();y=20}}
+    function col(c){d.setTextColor(c[0],c[1],c[2])}
+    var BLUE=[127,178,232],INK=[244,238,232],SOFT=[200,205,215],DIM=[150,160,180],GOLD=[188,214,245];
+    function label(t,x,yy,al){col(BLUE);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setCharSpace(1.1);d.text(t.toUpperCase(),al?x-1.1:x,yy,al?{align:al}:undefined);d.setCharSpace(0)}
+    function sec(t){need(16);y+=7;d.setDrawColor(127,178,232);d.setLineWidth(.3);d.line(m,y,R,y);y+=6;label(t,m,y);y+=5}
+    function wrap(t,x,w,size,c,lh){d.setFontSize(size);col(c);var ls=d.splitTextToSize(t,w);ls.forEach(function(l){need(lh);d.text(l,x,y);y+=lh})}
+    bg();y=22;
+    label('PRESUPUESTO',m,y);y+=11;
+    d.setFont('helvetica','normal');d.setFontSize(24);col(INK);d.text('Romper el silencio',m,y);y+=8;
+    d.setFontSize(10);col(DIM);d.text('El Origen de la Vida',m,y);y+=9;
+    // meta
+    var meta=[['Fecha',D.fecha],['Motivo',D.motivo],['Director',D.director],['Contacto',D.contacto]],cw=(R-m)/4;
+    meta.forEach(function(q,i){var x=m+i*cw;d.setDrawColor(40,52,80);d.setLineWidth(.15);d.line(x,y,x+cw-4,y);label(q[0],x,y+4.5);d.setFontSize(9.5);col(INK);d.text(q[1],x,y+10)});
+    y+=14;
+    sec('Realización');
+    D.real.forEach(function(r){need(8);d.setDrawColor(40,52,80);d.setLineWidth(.15);d.line(m,y,R,y);y+=5.5;label(r[0],m,y);d.setFontSize(9.5);col(SOFT);d.text(r[1],m+46,y);y+=2});
+    y+=6;need(24);
+    var inc=D.incluye.slice(),exc=[];if(igvOn)inc.push('IGV (18%)');else exc.push('IGV');
+    label('Incluye',m,y);label('No incluye',m+(R-m)/2,y);y+=5;
+    var y0=y,yi=y0;d.setFontSize(9.5);col(SOFT);inc.forEach(function(t){d.text(t,m,yi);yi+=5});
+    var ye=y0;(exc.length?exc:['—']).forEach(function(t){d.text(t,m+(R-m)/2,ye);ye+=5});y=Math.max(yi,ye);
+    sec('Entregables');D.entregables.forEach(function(t){need(6);d.setFontSize(9.5);col(INK);d.text(t,m,y+1);y+=5.5});
+    sec('Forma de pago');D.pago.forEach(function(t){need(6);d.setFontSize(9.5);col(INK);d.text(t,m,y+1);y+=5.5});
+    y+=3;
+    D.cond.forEach(function(c){wrap(condText(c),m,R-m,7.5,c[1]===1?GOLD:DIM,3.9)});
+    y+=6;need(14);d.setDrawColor(127,178,232);d.setLineWidth(.3);d.line(m,y,R,y);y+=7;
+    label('Total realización',m,y);d.setFontSize(10);col(INK);d.text(usd(D.realTot)+'   ·   '+sol(D.realTot),R,y,{align:'right'});y+=4;
+    // producción
+    need(75);sec('Producción');
+    var cx={tar:110,cant:128,dias:142,usd:166,sol:R};
+    function head(){label('Concepto',m,y);label('Tarifa',cx.tar,y,'right');label('Cant.',cx.cant,y,'right');label('Días',cx.dias,y,'right');label('US$',cx.usd,y,'right');label('S/',cx.sol,y,'right');y+=3}
+    head();
+    D.prod.forEach(function(g){
+      need(18);y+=3;d.setDrawColor(127,178,232);d.setLineWidth(.25);d.line(m,y,R,y);y+=5;
+      d.setFontSize(8);col(INK);d.setCharSpace(.9);d.text(g[0].toUpperCase(),m,y);d.setCharSpace(0);y+=1.5;
+      g[1].forEach(function(r){
+        need(8);d.setDrawColor(40,52,80);d.setLineWidth(.15);d.line(m,y,R,y);y+=5.5;
+        d.setFontSize(9);col(SOFT);d.text(r[0],m,y);
+        if(r[1]===null){col(BLUE);d.setFontSize(7.5);d.text('CLIENTE',cx.tar,y,{align:'right'});d.text('CLIENTE',cx.usd,y,{align:'right'});d.text('CLIENTE',cx.sol,y,{align:'right'});col(SOFT);d.setFontSize(9);d.text(String(r[2]),cx.cant,y,{align:'right'});d.text(String(r[3]),cx.dias,y,{align:'right'})}
+        else{var mm=r[1]*r[2]*r[3];d.text(n2(r[1]),cx.tar,y,{align:'right'});d.text(String(r[2]),cx.cant,y,{align:'right'});d.text(String(r[3]),cx.dias,y,{align:'right'});d.text(n2(mm),cx.usd,y,{align:'right'});d.text(n2(mm*TC),cx.sol,y,{align:'right'})}
+        y+=1.5;
+      });
     });
-    var t=totals();y+=5;d.setDrawColor(127,178,232);d.setLineWidth(.3);d.line(m,y,W-m,y);y+=7;
-    d.setTextColor(244,238,232);d.setFontSize(10.5);d.text('Subtotal',m,y);d.text(fmt(t.sub),W-m,y,{align:'right'});y+=8;
-    d.text('IGV (18%)',m,y);d.text(fmt(t.igv),W-m,y,{align:'right'});y+=5;
-    d.setDrawColor(127,178,232);d.line(m,y,W-m,y);y+=9;
-    d.setTextColor(188,214,245);d.setFontSize(14);d.text('TOTAL',m,y);d.text(fmt(t.tot),W-m,y,{align:'right'});
+    function trow(t,a,b,big,line){need(big?14:9);y+=2;if(line){d.setDrawColor(127,178,232);d.setLineWidth(.3);d.line(m,y,R,y)}y+=6;d.setFontSize(big?13:9.5);col(big?GOLD:INK);d.text(t,m,y);d.text(a,cx.usd,y,{align:'right'});d.text(b,cx.sol,y,{align:'right'});y+=1}
+    y+=3;
+    trow('Subtotal producción',n2(prodSub),n2(prodSub*TC),0,1);
+    trow('Gastos administrativos '+D.adminPct+'%',n2(admin),n2(admin*TC),0,0);
+    trow('Total producción',n2(prodTot),n2(prodTot*TC),0,0);
+    y+=3;
+    if(!igvOn){trow('TOTAL GENERAL  ·  SIN IGV','US$ '+n2(gen),'S/ '+n2(gen*TC),1,1)}
+    else{
+      trow('Total general','US$ '+n2(gen),'S/ '+n2(gen*TC),0,1);
+      trow('IGV (18%)','US$ '+n2(gen*IGV),'S/ '+n2(gen*IGV*TC),0,0);
+      y+=2;trow('TOTAL CON IGV','US$ '+n2(gen*(1+IGV)),'S/ '+n2(gen*(1+IGV)*TC),1,1);
+    }
     return d.output('blob');
   }
   document.getElementById('pdf').addEventListener('click',async function(){
     note.textContent='';
     var blob=buildPdf();if(!blob){note.textContent='No se pudo generar el PDF. Revisa tu conexión e intenta de nuevo.';return}
-    var name='Presupuesto-El-Origen-de-la-Vida.pdf';
+    var name='Presupuesto-Romper-el-silencio.pdf';
     try{
       var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
       if(dl){await dl.save({filename:name,data:blob})}
       else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
     }catch(e){if(!e||e.code!=='declined')note.textContent='No se pudo guardar el PDF.'}
   });
-  calc();
 })();
 </script>
 </body>
