@@ -399,7 +399,7 @@ table.bt{width:100%;border-collapse:collapse;min-width:560px}
 <div class="modal" id="budget" role="dialog" aria-modal="true" aria-label="Presupuesto" hidden>
   <div class="sheet">
     <button class="x" id="closeBudget" aria-label="Cerrar">×</button>
-    <div class="kicker"><b>Presupuesto</b></div>
+    <div class="kicker"><b>Presupuesto · Fase 1</b></div>
     <h2>Romper <em>el silencio</em></h2>
     <div id="bbody"></div>
     <div class="actions"><button class="btn-main" id="pdf">Descargar PDF</button><span class="note" id="pdfnote"></span></div>
@@ -450,6 +450,7 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
   var TC=3.5,IGV=0.18,igvOn=false;
   var D={
     fecha:'11/12/26',motivo:'Romper el silencio',director:'Martin Hawie',productora:'Rossana Velasco',contacto:'Eduardo Gazzo',
+    obtiene:[['Miniserie documental.','Tres episodios de 5 a 6 minutos: El deseo, La ciencia y Las posibilidades.'],['La historia del Doctor Eduardo Gazzo,','contada por él.']],
     real:[['Equipo','Cámara, óptica, luces, etc.'],['Talento','Director, Director de Producción, Asistente'],['Formato','HD'],['Días de rodaje','1'],['Postproducción','Off line · On line · Post audio']],
     incluye:['Copia cero','Subtitulado'],
     entregables:['1 Video (partido en 3 episodios)','Formato 16:9, 9x16'],
@@ -477,6 +478,7 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
   function render(){
     var h='';
     h+='<div class="bmeta"><div><small>Fecha</small><span>'+D.fecha+'</span></div><div><small>Motivo</small><span>'+esc(D.motivo)+'</span></div><div><small>Director</small><span>'+esc(D.director)+'</span></div><div><small>Productora ejecutiva</small><span>'+esc(D.productora)+'</span></div><div><small>Contacto</small><span>'+esc(D.contacto)+'</span></div></div>';
+    h+='<div class="bsec">Fase 1 · Lo que se obtiene</div>'+D.obtiene.map(function(x){return'<p style="color:var(--ink);margin:0 0 6px"><b style="font-weight:400">'+esc(x[0])+'</b> <span style="color:var(--soft)">'+esc(x[1])+'</span></p>'}).join('');
     h+='<div class="bsec">Realización</div><div class="bkv">';
     D.real.forEach(function(r){h+='<small>'+r[0]+'</small><span>'+esc(r[1])+'</span>'});
     h+='</div>';
@@ -526,13 +528,15 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
     function sec(t){need(16);y+=7;d.setDrawColor(127,178,232);d.setLineWidth(.3);d.line(m,y,R,y);y+=6;label(t,m,y);y+=5}
     function wrap(t,x,w,size,c,lh){d.setFontSize(size);col(c);var ls=d.splitTextToSize(t,w);ls.forEach(function(l){need(lh);d.text(l,x,y);y+=lh})}
     bg();y=22;
-    label('PRESUPUESTO',m,y);y+=11;
+    label('PRESUPUESTO · FASE 1',m,y);y+=11;
     d.setFont('helvetica','normal');d.setFontSize(24);col(INK);d.text('Romper el silencio',m,y);y+=8;
     d.setFontSize(10);col(DIM);d.text('El Origen de la Vida',m,y);y+=9;
     // meta
     var meta=[['Fecha',D.fecha],['Motivo',D.motivo],['Director',D.director],['Productora ejecutiva',D.productora],['Contacto',D.contacto]],cw=(R-m)/3;
     meta.forEach(function(q,i){var x=m+(i%3)*cw,yy=y+Math.floor(i/3)*14;d.setDrawColor(40,52,80);d.setLineWidth(.15);d.line(x,yy,x+cw-4,yy);label(q[0],x,yy+4.5);d.setFontSize(9.5);col(INK);d.text(q[1],x,yy+10)});
     y+=28;
+    sec('Fase 1 · Lo que se obtiene');
+    D.obtiene.forEach(function(x){need(11);d.setFontSize(9.5);col(INK);d.setFont('helvetica','bold');d.text(x[0],m,y+1);d.setFont('helvetica','normal');y+=5;col(SOFT);d.text(x[1],m,y+1);y+=6});
     sec('Realización');
     D.real.forEach(function(r){need(8);d.setDrawColor(40,52,80);d.setLineWidth(.15);d.line(m,y,R,y);y+=5.5;label(r[0],m,y);d.setFontSize(9.5);col(SOFT);d.text(r[1],m+46,y);y+=2});
     y+=6;need(24);
