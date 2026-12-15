@@ -455,8 +455,6 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
     real:[['Equipo','Cámara, óptica, luces, etc.'],['Talento','Director, Director de Producción, Asistente'],['Formato','HD'],['Días de rodaje','1'],['Postproducción','Off line · On line · Post audio']],
     incluye:['Copia cero','Subtitulado'],
     entregables:['1 Video (partido en 3 episodios)','Formato 16:9, 9x16'],
-    pago:['Facturación 100% con aprobación del presupuesto.','Pago 100% a 30 días de enviada la factura.','Con el presupuesto aprobado, queda aprobada la forma de pago.'],
-    cond:[['Presupuesto válido por 30 días.',0],['IGV',2],['Todos los activos comprados en este comercial no se devolverán pues son cosas adquiridas por la productora a menos que sean adquiridas a nombre del cliente.',0],['En caso el proyecto se cancele antes del rodaje, se cobrará el 40% del monto total.',0],['En caso sea posterior al rodaje, se cobrará el 80% del presupuesto general.',0],['Este presupuesto podrá variar si ocurren cambios de la idea original.',0],['Este presupuesto no contempla días de mal clima.',0],['Sólo para territorio peruano.',0]],
     realTot:1236,
     prod:[
       ['Modelos',[['Eduardo',null,1,1]]],
@@ -474,7 +472,6 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
   var prodSub=0;D.prod.forEach(function(g){g[1].forEach(function(r){if(r[1]!==null)prodSub+=r[1]*r[2]*r[3]})});
   var admin=prodSub*D.adminPct/100,prodTot=prodSub+admin,gen=D.realTot+prodTot;
   function esc(t){return String(t).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-  function condText(c){return c[1]===2?(igvOn?'Incluye IGV (18%).':'No incluye IGV.'):c[0]}
   var body=document.getElementById('bbody');
   function render(){
     var h='';
@@ -486,8 +483,6 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
     var inc=D.incluye.slice(),exc=[];if(igvOn)inc.push('IGV (18%)');else exc.push('IGV');
     h+='<div class="bcols" style="margin-top:26px"><div><h4>Incluye</h4>'+inc.map(function(x){return'<p>'+esc(x)+'</p>'}).join('')+'</div><div><h4>No incluye</h4>'+(exc.length?exc.map(function(x){return'<p>'+esc(x)+'</p>'}).join(''):'<p>—</p>')+'</div></div>';
     h+='<div class="bsec">Entregables</div>'+D.entregables.map(function(x){return'<p style="color:var(--ink);margin:0 0 4px">'+esc(x)+'</p>'}).join('');
-    h+='<div class="bsec">Forma de pago</div><div class="bpay">'+D.pago.map(function(x){return'<p>'+esc(x)+'</p>'}).join('')+'</div>';
-    h+='<ul class="bterms" style="margin-top:18px">'+D.cond.map(function(c){return'<li'+(c[1]===1?' class="hl"':'')+'>'+esc(condText(c))+'</li>'}).join('')+'</ul>';
     h+='<div class="btotr" style="margin-top:30px"><span>Total realización</span><span>'+usd(D.realTot)+' &nbsp;·&nbsp; '+sol(D.realTot)+'</span></div>';
     h+='<div class="bsec">Producción</div><div class="bscroll"><table class="bt"><thead><tr><th>Concepto</th><th class="r">Tarifa</th><th class="r">Cant.</th><th class="r">Días</th><th class="r">US$</th><th class="r">S/</th></tr></thead><tbody>';
     D.prod.forEach(function(g){
@@ -546,9 +541,6 @@ document.querySelectorAll('main section').forEach(function(x){so.observe(x)});
     var y0=y,yi=y0;d.setFontSize(9.5);col(SOFT);inc.forEach(function(t){d.text(t,m,yi);yi+=5});
     var ye=y0;(exc.length?exc:['—']).forEach(function(t){d.text(t,m+(R-m)/2,ye);ye+=5});y=Math.max(yi,ye);
     sec('Entregables');D.entregables.forEach(function(t){need(6);d.setFontSize(9.5);col(INK);d.text(t,m,y+1);y+=5.5});
-    sec('Forma de pago');D.pago.forEach(function(t){need(6);d.setFontSize(9.5);col(INK);d.text(t,m,y+1);y+=5.5});
-    y+=3;
-    D.cond.forEach(function(c){wrap(condText(c),m,R-m,7.5,c[1]===1?GOLD:DIM,3.9)});
     y+=6;need(14);d.setDrawColor(127,178,232);d.setLineWidth(.3);d.line(m,y,R,y);y+=7;
     label('Total realización',m,y);d.setFontSize(10);col(INK);d.text(usd(D.realTot)+'   ·   '+sol(D.realTot),R,y,{align:'right'});y+=4;
     // producción
